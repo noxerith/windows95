@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <title>내 포트폴리오 95</title>
+
+  <meta
+    name="claude:search"
+    content="윈도우 95 바탕화면처럼 꾸민 개인 포트폴리오 페이지. 아이콘을 더블클릭하면 창이 열리고, 창을 끌어 옮기고 최소화하거나 닫을 수 있다. 청록색 배경과 회색 입체 버튼의 레트로 스타일. 가짜 윈도우 OS, 레트로 포트폴리오라고도 부른다."
+  >
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <style>
+    /* ========================================
+       1. 기본 설정 및 색상
+    ======================================== */
+
+    :root {
+      --teal: #008080;
+      --face: #c0c0c0;
+      --navy: #000080;
+
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: var(--teal);
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+
+      margin: 0;
+      overflow: hidden;
+
+      background: var(--teal);
+      color: #000;
+
+      font: 12px/1.35 Tahoma, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+
+    /* ========================================
+       2. 바탕화면
+    ======================================== */
+
+    #desktop {
+      position: relative;
+      flex: 1;
+
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    #icons {
+      position: absolute;
+      inset: 8px;
+
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 6px;
+    }
+
+    /* 바탕화면 아이콘 */
+
+    .icon {
+      width: 78px;
+      padding: 4px 2px;
+
+      background: none;
+      border: 1px dotted transparent;
+
+      color: #fff;
+      font: inherit;
+      text-align: center;
+
+      cursor: default;
+    }
+
+    .icon .g {
+      display: block;
+
+      font-size: 30px;
+      line-height: 38px;
+    }
+
+    .icon .l {
+      display: inline-block;
+      padding: 1px 3px;
+
+      word-break: keep-all;
+    }
+
+    .icon.sel .l {
+      background: var(--navy);
+      outline: 1px dotted #ff0;
+    }
+
+    .icon:focus {
+      outline: none;
+    }
+
+
+    /* ========================================
+       3. 공통 버튼
+    ======================================== */
+
+    .b {
+      background: var(--face);
+      border: 0;
+
+      color: #000;
+      font: inherit;
+
+      cursor: default;
+
+      box-shadow:
+        inset -1px -1px #0a0a0a,
+        inset 1px 1px #fff,
+        inset -2px -2px #808080,
+        inset 2px 2px #dfdfdf;
+    }
+
+    .b:active,
+    .b.on {
+      box-shadow:
+        inset -1px -1px #fff,
+        inset 1px 1px #0a0a0a,
+        inset -2px -2px #dfdfdf,
+        inset 2px 2px #808080;
+    }
+
+    .b:focus-visible {
+      outline: 1px dotted #000;
+      outline-offset: -5px;
+    }
+
+
+    /* ========================================
+       4. 창 기본 스타일
+    ======================================== */
+
+    .win {
+      position: absolute;
+
+      display: flex;
+      flex-direction: column;
+
+      padding: 3px;
+
+      background: var(--face);
+
+      box-shadow:
+        inset -1px -1px #0a0a0a,
+        inset 1px 1px #dfdfdf,
+        inset -2px -2px #808080,
+        inset 2px 2px #fff;
+    }
+
+    /* 창 제목 표시줄 */
+
+    .tb {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+
+      padding: 3px 2px 3px 4px;
+
+      background: linear-gradient(90deg, #808080, #b5b5b5);
+      color: #c0c0c0;
+
+      font-weight: 700;
+
+      touch-action: none;
+    }
+
+    .win.act .tb {
+      background: linear-gradient(90deg, #000080, #1084d0);
+      color: #fff;
+    }
+
+    .tb .t {
+      flex: 1;
+      min-width: 0;
+
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .tb button {
+      width: 18px;
+      height: 16px;
+      padding: 0;
+
+      font: 700 10px/1 sans-serif;
+    }
+
+    .tb button[data-a="min"] {
+      margin-left: 2px;
+    }
+
+    /* 창 내부 콘텐츠 */
+
+    .body {
+      flex: 1;
+      min-height: 0;
+
+      margin-top: 3px;
+      padding: 10px;
+
+      overflow: auto;
+
+      background: #fff;
+
+      user-select: text;
+      -webkit-user-select: text;
+
+      box-shadow:
+        inset 1px 1px #0a0a0a,
+        inset -1px -1px #fff,
+        inset 2px 2px #808080,
+        inset -2px -2px #dfdfdf;
+    }
+
+    .body h2 {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+
+    .body p {
+      margin: 0 0 8px;
+    }
+
+
+    /* ========================================
+       5. 창 내부 목록
+    ======================================== */
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      width: 100%;
+      padding: 5px 4px;
+
+      background: none;
+      border: 0;
+
+      font: inherit;
+      text-align: left;
+
+      cursor: default;
+    }
+
+    .row:hover,
+    .row:focus-visible {
+      background: var(--navy);
+      color: #fff;
+
+      outline: none;
+    }
+
+    .row .g {
+      font-size: 22px;
+    }
+
+    .row small {
+      display: block;
+      opacity: 0.75;
+    }
+
+
+    /* ========================================
+       6. 알림창
+    ======================================== */
+
+    .dlg {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .dlg .g {
+      font-size: 30px;
+    }
+
+    .dlg .go {
+      display: block;
+
+      width: 72px;
+      margin: 10px auto 0;
+      padding: 4px 0;
+    }
+
+
+    /* ========================================
+       7. 작업 표시줄
+    ======================================== */
+
+    #bar {
+      position: relative;
+      z-index: 99999;
+
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      padding: 3px 3px calc(3px + env(safe-area-inset-bottom, 0px));
+
+      background: var(--face);
+
+      box-shadow:
+        inset 0 2px #fff,
+        0 -1px #dfdfdf;
+    }
+
+    /* 시작 버튼 */
+
+    #start {
+      padding: 3px 10px;
+
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* 실행 중인 창 목록 */
+
+    #tasks {
+      display: flex;
+      flex: 1;
+      gap: 3px;
+
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .task {
+      flex: 0 1 150px;
+      min-width: 0;
+
+      padding: 4px 6px;
+
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+
+      text-align: left;
+    }
+
+    .task.on {
+      background: repeating-conic-gradient(
+        #fff 0 25%,
+        #c0c0c0 0 50%
+      ) 0 0 / 2px 2px;
+
+      font-weight: 700;
+    }
+
+    /* 시계 */
+
+    #clock {
+      padding: 4px 10px;
+
+      box-shadow:
+        inset 1px 1px #808080,
+        inset -1px -1px #fff;
+    }
+
+
+    /* ========================================
+       8. 시작 메뉴
+    ======================================== */
+
+    #menu {
+      display: none;
+
+      position: absolute;
+      left: 3px;
+      bottom: 100%;
+
+      min-width: 200px;
+      padding: 3px 3px 3px 30px;
+
+      background: var(--face);
+
+      box-shadow:
+        inset -1px -1px #0a0a0a,
+        inset 1px 1px #dfdfdf,
+        inset -2px -2px #808080,
+        inset 2px 2px #fff;
+    }
+
+    #menu::before {
+      content: "Portfolio 95";
+
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+
+      width: 24px;
+      padding-bottom: 6px;
+
+      background: linear-gradient(0deg, #000080, #1084d0);
+      color: #c0c0c0;
+
+      font: 700 15px/24px Tahoma, sans-serif;
+      text-align: left;
+
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+
+      box-sizing: border-box;
+    }
+
+    #menu.open {
+      display: block;
+    }
+
+    #menu button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      width: 100%;
+      padding: 6px 8px;
+
+      background: none;
+      border: 0;
+
+      font: inherit;
+      font-size: 13px;
+      text-align: left;
+
+      cursor: default;
+    }
+
+    #menu button:hover,
+    #menu button:focus-visible {
+      background: var(--navy);
+      color: #fff;
+
+      outline: none;
+    }
+
+    #menu hr {
+      margin: 3px 0;
+
+      border: 0;
+      border-top: 1px solid #808080;
+      border-bottom: 1px solid #fff;
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- ========================================
+       바탕화면
+  ======================================== -->
+
+  <div id="desktop">
+    <div id="icons"></div>
+  </div>
+
+
+  <!-- ========================================
+       작업 표시줄
+  ======================================== -->
+
+  <div id="bar">
+
+    <div id="menu"></div>
+
+    <button id="start" class="b">
+      🪟 시작
+    </button>
+
+    <div id="tasks"></div>
+
+    <div id="clock"></div>
+
+  </div>
+
+
+  <script>
+
+    /* ========================================
+       1. 포트폴리오 콘텐츠 설정
+
+       이 부분만 수정하면 내 포트폴리오를
+       원하는 내용으로 변경할 수 있습니다.
+    ======================================== */
+
+    const APPS = {
+
+      // 자기소개 창
+      about: {
+        t: '자기소개.txt',
+        i: '📝',
+        w: 340,
+        h: 230,
+
+        body: `
+          <h2>안녕하세요!</h2>
+
+          <p>
+            여기에 한두 줄 자기소개를 적으세요.
+            이 창은 제목 표시줄을 끌어서 옮길 수 있어요.
+          </p>
+
+          <p>
+            바탕화면 아이콘을 더블클릭(폰에서는 한 번 탭)하면
+            다른 창도 열려요.
+          </p>
+        `
+      },
+
+
+      // 프로젝트 창
+      projects: {
+        t: '내 프로젝트',
+        i: '📁',
+        w: 360,
+        h: 260,
+
+        body: `
+          <h2>내 프로젝트</h2>
+
+          <button
+            class="row"
+            data-say="프로젝트 A.exe|실행할 수 없습니다. 아직 만드는 중이에요."
+          >
+            <span class="g">🎮</span>
+
+            <span>
+              프로젝트 A.exe
+              <small>한 줄 설명을 여기에 (샘플)</small>
+            </span>
+          </button>
+
+
+          <button
+            class="row"
+            data-say="프로젝트 B.exe|실행할 수 없습니다. 아직 만드는 중이에요."
+          >
+            <span class="g">🌐</span>
+
+            <span>
+              프로젝트 B.exe
+              <small>한 줄 설명을 여기에 (샘플)</small>
+            </span>
+          </button>
+
+
+          <button
+            class="row"
+            data-say="프로젝트 C.exe|실행할 수 없습니다. 아직 만드는 중이에요."
+          >
+            <span class="g">🛠️</span>
+
+            <span>
+              프로젝트 C.exe
+              <small>한 줄 설명을 여기에 (샘플)</small>
+            </span>
+          </button>
+        `
+      },
+
+
+      // 연락처 창
+      contact: {
+        t: '연락처',
+        i: '📇',
+        w: 320,
+        h: 200,
+
+        body: `
+          <h2>연락처</h2>
+
+          <p>이메일: your@email.com</p>
+          <p>GitHub: github.com/your-id</p>
+
+          <p>(실제 주소로 바꿔 주세요)</p>
+        `
+      },
+
+
+      // 휴지통 창
+      trash: {
+        t: '휴지통',
+        i: '🗑️',
+        w: 340,
+        h: 220,
+
+        body: `
+          <h2>휴지통</h2>
+
+          <button
+            class="row"
+            data-say="오류|이 버그는 기능입니다."
+          >
+            <span class="g">📄</span>
+            <span>버그_최종_진짜최종.txt</span>
+          </button>
+
+
+          <button
+            class="row"
+            data-say="오류|이 파일은 내일의 내가 처리할 예정입니다."
+          >
+            <span class="g">📄</span>
+            <span>나중에_할일.doc</span>
+          </button>
+
+
+          <button
+            class="row"
+            data-say="오류|비밀번호는 휴지통에 없습니다."
+          >
+            <span class="g">📄</span>
+            <span>비밀번호_메모.txt</span>
+          </button>
+        `
+      }
+
+    };
+
+
+    /* ========================================
+       2. DOM 요소 및 전역 상태
+    ======================================== */
+
+    const $ = selector => document.querySelector(selector);
+
+    const desk = $('#desktop');
+    const tasks = $('#tasks');
+    const menu = $('#menu');
+
+    const coarse = matchMedia('(pointer:coarse)').matches;
+
+    // 실행 중인 창을 저장하는 객체
+    const wins = {};
+
+    // 창의 표시 순서 관리
+    let z = 10;
+
+    // 새 창이 열릴 때 위치를 조금씩 이동시키기 위한 숫자
+    let n = 0;
+
+    // 현재 활성화된 창
+    let active = null;
+
+
+    /* ========================================
+       3. 창 관리 기능
+    ======================================== */
+
+    // 창 활성화 및 앞으로 가져오기
+    function focusWin(id) {
+
+      active = id;
+
+      // 모든 창의 활성 상태 해제
+      for (const k in wins) {
+        wins[k].el.classList.remove('act');
+        wins[k].btn.classList.remove('on');
+      }
+
+      const r = wins[id];
+
+      // 숨겨진 창이라면 다시 표시
+      r.min = false;
+      r.el.style.display = 'flex';
+
+      // 창을 가장 앞으로 가져오기
+      r.el.style.zIndex = ++z;
+
+      // 활성 상태 적용
+      r.el.classList.add('act');
+      r.btn.classList.add('on');
+
+    }
+
+
+    // 창 최소화
+    function minWin(id) {
+
+      const r = wins[id];
+
+      r.min = true;
+      r.el.style.display = 'none';
+
+      r.btn.classList.remove('on');
+      r.el.classList.remove('act');
+
+      if (active === id) {
+        active = null;
+      }
+
+    }
+
+
+    // 창 최대화 및 복원
+    function maxWin(id) {
+
+      const r = wins[id];
+      const s = r.el.style;
+
+      // 이미 최대화된 상태라면 원래 크기로 복원
+      if (r.max) {
+
+        Object.assign(s, r.save);
+
+        r.max = false;
+
+      }
+
+      // 최대화
+      else {
+
+        // 기존 창의 위치와 크기 저장
+        r.save = {
+          left: s.left,
+          top: s.top,
+          width: s.width,
+          height: s.height
+        };
+
+        Object.assign(s, {
+          left: '0px',
+          top: '0px',
+          width: '100%',
+          height: '100%'
+        });
+
+        r.max = true;
+
+      }
+
+      focusWin(id);
+
+    }
+
+
+    // 창 닫기
+    function closeWin(id) {
+
+      const r = wins[id];
+
+      r.el.remove();
+      r.btn.remove();
+
+      delete wins[id];
+
+      // 현재 활성화된 창을 닫았다면
+      // 다른 열려 있는 창을 활성화
+      if (active === id) {
+
+        active = null;
+
+        const left = Object.keys(wins)
+          .filter(k => !wins[k].min)
+          .sort(
+            (a, b) =>
+              wins[b].el.style.zIndex -
+              wins[a].el.style.zIndex
+          )[0];
+
+        if (left) {
+          focusWin(left);
+        }
+
+      }
+
+    }
+
+
+    /* ========================================
+       4. 창 생성 기능
+    ======================================== */
+
+    function openApp(id, o) {
+
+      // 별도 설정이 없다면 APPS에서 가져오기
+      o = o || APPS[id];
+
+      // 이미 열려 있는 창이라면 새로 만들지 않고 활성화
+      if (wins[id]) {
+        focusWin(id);
+        return;
+      }
+
+      // 바탕화면 크기
+      const vw = desk.clientWidth;
+      const vh = desk.clientHeight;
+
+      // 창 크기가 화면을 벗어나지 않도록 제한
+      const w = Math.min(o.w, vw - 8);
+      const h = Math.min(o.h, vh - 8);
+
+      // 창이 겹쳐 열릴 때 위치 조정
+      const off = (n++ % 6) * 26;
+
+      let x = o.center
+        ? (vw - w) / 2
+        : Math.min(90 + off, vw - w - 4);
+
+      let y = o.center
+        ? (vh - h) / 2
+        : Math.min(20 + off, vh - h - 4);
+
+
+      // 창 요소 생성
+      const el = document.createElement('div');
+
+      el.className = 'win';
+
+      Object.assign(el.style, {
+        width: w + 'px',
+        height: h + 'px',
+        left: Math.max(0, x) + 'px',
+        top: Math.max(0, y) + 'px'
+      });
+
+
+      // 창 제어 버튼
+      const ctrl = o.dlg
+        ? ''
+        : `
+          <button class="b" data-a="min" aria-label="최소화">_</button>
+          <button class="b" data-a="max" aria-label="최대화">□</button>
+        `;
+
+
+      // 창 내부 HTML 생성
+      el.innerHTML = `
+        <div class="tb">
+
+          <span>${o.i}</span>
+
+          <span class="t">${o.t}</span>
+
+          ${ctrl}
+
+          <button
+            class="b"
+            data-a="close"
+            aria-label="닫기"
+          >
+            ✕
+          </button>
+
+        </div>
+
+        <div class="body">
+          ${o.body}
+        </div>
+      `;
+
+
+      // 바탕화면에 창 추가
+      desk.appendChild(el);
+
+
+      // 작업 표시줄에 창 버튼 추가
+      const btn = document.createElement('button');
+
+      btn.className = 'b task';
+      btn.textContent = o.i + ' ' + o.t;
+
+      tasks.appendChild(btn);
+
+
+      // 창 정보 저장
+      const r = wins[id] = {
+        el,
+        btn,
+        min: false,
+        max: false
+      };
+
+
+      /* ----------------------------------------
+         4-1. 창 이동 기능
+      ---------------------------------------- */
+
+      const tb = el.firstChild;
+
+      tb.addEventListener('pointerdown', e => {
+
+        // 제목 표시줄의 버튼을 누른 경우 이동하지 않음
+        if (e.target.closest('button')) {
+          return;
+        }
+
+        focusWin(id);
+
+        // 최대화된 창은 이동하지 않음
+        if (r.max) {
+          return;
+        }
+
+        // 마우스와 창 사이의 거리
+        const sx = e.clientX - el.offsetLeft;
+        const sy = e.clientY - el.offsetTop;
+
+        tb.setPointerCapture(e.pointerId);
+
+
+        // 창 이동
+        const mv = ev => {
+
+          el.style.left = Math.min(
+            Math.max(ev.clientX - sx, 80 - el.offsetWidth),
+            desk.clientWidth - 40
+          ) + 'px';
+
+          el.style.top = Math.min(
+            Math.max(ev.clientY - sy, 0),
+            desk.clientHeight - 24
+          ) + 'px';
+
+        };
+
+
+        // 이동 종료
+        const up = () => {
+
+          [
+            'pointermove',
+            'pointerup',
+            'pointercancel'
+          ].forEach((t, i) => {
+            tb.removeEventListener(t, [mv, up, up][i]);
+          });
+
+        };
+
+
+        tb.addEventListener('pointermove', mv);
+        tb.addEventListener('pointerup', up);
+        tb.addEventListener('pointercancel', up);
+
+      });
+
+
+      // 제목 표시줄 더블클릭으로 최대화
+      if (!o.dlg) {
+
+        tb.addEventListener('dblclick', e => {
+
+          if (!e.target.closest('button')) {
+            maxWin(id);
+          }
+
+        });
+
+      }
+
+
+      /* ----------------------------------------
+         4-2. 창 클릭 이벤트
+      ---------------------------------------- */
+
+      // 창을 클릭하면 앞으로 가져오기
+      el.addEventListener('pointerdown', () => {
+
+        if (active !== id) {
+          focusWin(id);
+        }
+
+      });
+
+
+      el.addEventListener('click', e => {
+
+        // 최소화 / 최대화 / 닫기 버튼
+        const a = e.target.closest('[data-a]');
+
+        if (a) {
+
+          ({
+            min: () => minWin(id),
+            max: () => maxWin(id),
+            close: () => closeWin(id)
+          })[a.dataset.a]();
+
+          return;
+
+        }
+
+
+        // 알림창 확인 버튼
+        if (e.target.closest('[data-close]')) {
+          closeWin(id);
+          return;
+        }
+
+
+        // 목록 항목 클릭
+        const s = e.target.closest('[data-say]');
+
+        if (s) {
+
+          const [t, m] = s.dataset.say.split('|');
+
+          say(t, m);
+
+        }
+
+      });
+
+
+      // 작업 표시줄 버튼 클릭
+      btn.onclick = () => {
+
+        if (r.min) {
+          focusWin(id);
+        }
+
+        else if (active === id) {
+          minWin(id);
+        }
+
+        else {
+          focusWin(id);
+        }
+
+      };
+
+
+      // 처음 창을 열었을 때 활성화
+      focusWin(id);
+
+    }
+
+
+    /* ========================================
+       5. 알림창 생성
+    ======================================== */
+
+    function say(title, msg) {
+
+      openApp('dlg' + Date.now(), {
+
+        t: title,
+        i: '⚠️',
+
+        w: 290,
+        h: 140,
+
+        dlg: true,
+        center: true,
+
+        body: `
+          <div class="dlg">
+
+            <span class="g">⚠️</span>
+
+            <p>${msg}</p>
+
+          </div>
+
+          <button class="b go" data-close>
+            확인
+          </button>
+        `
+
+      });
+
+    }
+
+
+    /* ========================================
+       6. 바탕화면 아이콘 생성
+    ======================================== */
+
+    const icons = $('#icons');
+
+    for (const id in APPS) {
+
+      const a = APPS[id];
+
+      const b = document.createElement('button');
+
+      b.className = 'icon';
+
+      b.innerHTML = `
+        <span class="g">${a.i}</span>
+        <span class="l">${a.t}</span>
+      `;
+
+
+      // 아이콘 클릭
+      b.addEventListener('click', e => {
+
+        e.stopPropagation();
+
+        // 다른 아이콘의 선택 상태 해제
+        document.querySelectorAll('.icon').forEach(x => {
+          x.classList.remove('sel');
+        });
+
+        b.classList.add('sel');
+
+
+        // 터치 기기에서는 한 번 탭으로 실행
+        if (coarse) {
+          openApp(id);
+        }
+
+      });
+
+
+      // 마우스 더블클릭으로 실행
+      b.addEventListener('dblclick', () => {
+        openApp(id);
+      });
+
+
+      // 키보드 Enter로 실행
+      b.addEventListener('keydown', e => {
+
+        if (e.key === 'Enter') {
+          openApp(id);
+        }
+
+      });
+
+
+      icons.appendChild(b);
+
+    }
+
+
+    // 바탕화면 빈 곳을 클릭하면 아이콘 선택 해제
+    desk.addEventListener('click', () => {
+
+      document.querySelectorAll('.icon').forEach(x => {
+        x.classList.remove('sel');
+      });
+
+    });
+
+
+    /* ========================================
+       7. 시작 메뉴 생성
+    ======================================== */
+
+    // 등록된 모든 앱을 시작 메뉴에 추가
+    for (const id in APPS) {
+
+      const b = document.createElement('button');
+
+      b.innerHTML = `
+        <span>${APPS[id].i}</span>
+        <span>${APPS[id].t}</span>
+      `;
+
+      b.onclick = () => {
+
+        menu.classList.remove('open');
+
+        openApp(id);
+
+      };
+
+      menu.appendChild(b);
+
+    }
+
+
+    // 구분선
+    menu.appendChild(document.createElement('hr'));
+
+
+    // 시스템 종료 버튼
+    const off = document.createElement('button');
+
+    off.innerHTML = `
+      <span>⏻</span>
+      <span>시스템 종료...</span>
+    `;
+
+    off.onclick = () => {
+
+      menu.classList.remove('open');
+
+      say(
+        'Windows 95',
+        '지금 종료하면 포트폴리오를 아무도 못 봐요. 계속 켜 두세요.'
+      );
+
+    };
+
+    menu.appendChild(off);
+
+
+    // 시작 버튼 클릭 시 메뉴 열기 / 닫기
+    $('#start').addEventListener('click', e => {
+
+      e.stopPropagation();
+
+      menu.classList.toggle('open');
+
+    });
+
+
+    // 메뉴 바깥을 클릭하면 닫기
+    document.addEventListener('pointerdown', e => {
+
+      if (!e.target.closest('#menu, #start')) {
+        menu.classList.remove('open');
+      }
+
+    });
+
+
+    /* ========================================
+       8. 작업 표시줄 시계
+    ======================================== */
+
+    const clock = () => {
+
+      $('#clock').textContent = new Date().toLocaleTimeString(
+        'ko-KR',
+        {
+          hour: 'numeric',
+          minute: '2-digit'
+        }
+      );
+
+    };
+
+    // 시계 즉시 표시
+    clock();
+
+    // 15초마다 시계 업데이트
+    setInterval(clock, 15000);
+
+
+    /* ========================================
+       9. 초기 실행
+    ======================================== */
+
+    // 페이지가 열리면 자기소개 창 표시
+    openApp('about');
+
+  </script>
+
+</body>
+</html>
