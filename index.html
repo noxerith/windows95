@@ -309,6 +309,20 @@
       padding: 4px 0;
     }
 
+    .dialog .body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dialog .dlg {
+      flex: 1;
+    }
+
+    .dialog .go {
+      align-self: flex-end;
+      width: 72px;
+      padding: 4px 0;
+    }
 
     /* ========================================
        7. 작업 표시줄
@@ -832,7 +846,7 @@
       // 창 요소 생성
       const el = document.createElement('div');
 
-      el.className = 'win';
+      el.className = o.dlg ? 'win dialog' : 'win';
 
       Object.assign(el.style, {
         width: w + 'px',
